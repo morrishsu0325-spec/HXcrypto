@@ -87,6 +87,8 @@ tfoot td{font-weight:700;border-top:2px solid var(--ink)}
 .pos{background:var(--panel);border:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);}
 .pos .main{padding:20px;display:flex;flex-direction:column;gap:14px;border-right:1px solid var(--line)}
 .pos .side{padding:20px;display:flex;flex-direction:column;gap:12px}
+.pos .main,.pos .side{min-width:0}
+.lots th,.lots td{padding:8px 10px;white-space:nowrap}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
 .tag.closed{background:var(--bg);color:var(--muted)}
 .dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px 18px}
@@ -143,9 +145,9 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);paddin
 <header>
   <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
     <span class="eyebrow">許仙資本 HSU XIAN CAPITAL · 加密貨幣基金</span>
-    <h1>投資人月報 · 第一期</h1>
+    <h1>投資人月報 · 第二期</h1>
     <div class="meta">
-      <span>報告期間：2026/09/01 – 2026/11/10</span>
+      <span>報告期間：2026/11/11 – 2026/12/10（累計自 2026/09/01 起算）</span>
       <span id="asof"></span>
     </div>
   </div>
@@ -162,7 +164,7 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);paddin
   <div class="kpis">
     <div class="kpi lead"><span class="k">基金淨值</span><span class="v" id="k-eq"></span><span class="s" id="k-eq-s"></span></div>
     <div class="kpi"><span class="k">期間損益</span><span class="v" id="k-ret"></span><span class="s" id="k-ret-s"></span></div>
-    <div class="kpi"><span class="k">已實現損益</span><span class="v" id="k-real"></span><span class="s">4 筆已平倉，已扣手續費</span></div>
+    <div class="kpi"><span class="k">已實現損益</span><span class="v" id="k-real"></span><span class="s" id="k-real-s"></span></div>
     <div class="kpi"><span class="k">未實現損益</span><span class="v" id="k-unrl"></span><span class="s" id="k-unrl-s"></span></div>
     <div class="kpi"><span class="k">BTC 現價</span><span class="v" id="b-now"></span><span class="s" id="b-now-s"></span></div>
     <div class="kpi"><span class="k">BTC 期間漲跌</span><span class="v" id="b-chg"></span><span class="s" id="b-chg-s"></span></div>
@@ -182,7 +184,7 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);paddin
       <div class="legend">
         <span><i class="bs" style="background:var(--down)">B</i>買進 Buy</span>
         <span><i class="bs" style="background:var(--up)">S</i>賣出 Sell</span>
-        <span><i style="background:var(--muted);border-radius:0;height:2px;vertical-align:3px"></i>持倉均價</span>
+        <span id="lg-avg"><i style="background:var(--muted);border-radius:0;height:2px;vertical-align:3px"></i>持倉均價</span>
       </div>
     </div>
     <div class="kinfo num" id="kinfo"></div>
@@ -214,7 +216,7 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);paddin
 </section>
 
 <section aria-labelledby="h-pos">
-  <h2 id="h-pos">目前持倉 <small>BTCUSDT 永續合約・全倉</small></h2>
+  <h2 id="h-pos">目前持倉 <small>BTC 現貨</small></h2>
   <div class="pos" id="pos"></div>
 </section>
 
@@ -229,25 +231,16 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);paddin
     <thead><tr><th>投資人</th><th>投入本金</th><th>持有比例</th><th>目前價值</th><th>損益</th><th>報酬率</th></tr></thead>
     <tbody id="inv"></tbody>
     <tfoot id="inv-total"></tfoot>
-  </table></div>
-</section>
-
-<section aria-labelledby="h-view">
-  <h2 id="h-view">行情分析與操作說明 <small>操盤手撰寫</small></h2>
-  <div class="views">
-    <article class="view"><h3>本期市場回顧</h3><p>這一、兩個月期間，風險資產出現大幅回撤。美股大跌之後，比特幣通常會在短時間內跟進下跌。</p></article>
-    <article class="view"><h3>BTC 後市看法</h3><p>在股市已經大幅上漲之後，同期的比特幣相較之下仍屬於牛市初期的位置。因此操盤手認為，之後兩者的走勢將出現分歧，股市的資金會轉往幣圈。</p></article>
-    <article class="view"><h3>本期績效說明</h3><p>本期基金淨值的表現雖然較差，但在 9 月 22 日時，基金淨值曾來到約 57,883 USDT，報酬接近 70%。目前整體部位約有 5 倍的實際槓桿（持倉價值 ÷ 基金淨值），高風險帶來高報酬，相對地淨值的波動也會比較大。</p></article>
-    <article class="view"><h3>持倉單看法與操作策略</h3><p>均價 78,800 的持倉單是這一波牛市的底倉，會一直持有、不會去動；其餘資金才會用來做短期的進場交易。78,800 雖然比現價高一些，但以這一波牛市能參與到的價位來說，78,800 已經算是相對保守、便宜的價格。</p></article>
+  </tabl>
   </div>
 </section>
 
-<footer>許仙資本 Hsu Xian Capital ・ 本報告僅供基金投資人參考，下次更新：2026/12/10</footer>
+<footer>許仙資本 Hsu Xian Capital ・ 本報告僅供基金投資人參考，下次更新：2027/01/10 ・ 歷期報告：<a href="2026-11/">第一期（2026/11/10）</a></footer>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
 <script>
-const D = {"capital": 34166.0, "units": 3416.6, "realized": 2058.0150427534036, "unrealized": -7938.959390862956, "equity": 28232.55565189045, "nav": 8.263348256129031, "latest": {"BTC": 74629.4, "ETH": 2121.78, "USDTTWD": 32.925, "at": "2026-11-09 22:26 (台灣時間)"}, "fxStart": 31.817, "trades": [{"id": "B", "side": "做多", "entryDate": "2026-09-03", "entry": 81180, "exitDate": "2026-09-04", "exit": 79010, "margin": 5000, "lev": 20, "notional": 100000, "qty": 1.231830500123183, "openFee": 35.0, "status": "停損", "gross": -2673.0721852673073, "closeFee": 34.06442473515644, "fee": 69.06442473515645, "net": -2742.136610002464, "roe": -0.5484273220004928, "days": 1}, {"id": "A", "side": "做多", "entryDate": "2026-09-12", "entry": 77130, "exitDate": "2026-09-28", "exit": 83106, "margin": 5000, "lev": 20, "notional": 100000, "qty": 1.2965123816932451, "openFee": 35.0, "status": "平倉", "gross": 7747.957992998833, "closeFee": 37.71178529754959, "fee": 72.7117852975496, "net": 7675.246207701283, "roe": 1.5350492415402566, "days": 16}, {"id": "D", "side": "做多", "entryDate": "2026-10-11", "entry": 83060, "exitDate": "2026-10-12", "exit": 82810, "margin": 5000, "lev": 20, "notional": 100000, "qty": 1.2039489525644114, "openFee": 35.0, "status": "平倉", "gross": -300.98723814110286, "closeFee": 34.894654466650614, "fee": 69.89465446665062, "net": -370.88189260775346, "roe": -0.07417637852155069, "days": 1}, {"id": "C", "side": "做多", "entryDate": "2026-11-04", "entry": 80080, "exitDate": "2026-11-05", "exit": 78130, "margin": 5000, "lev": 20, "notional": 100000, "qty": 1.2487512487512487, "openFee": 35.0, "status": "平倉", "gross": -2435.064935064935, "closeFee": 34.147727272727266, "fee": 69.14772727272727, "net": -2504.2126623376626, "roe": -0.5008425324675325, "days": 1}, {"id": "H", "side": "做多", "entryDate": "2026-09-14", "entry": 78800, "exitDate": null, "exit": null, "margin": 15000, "lev": 10, "notional": 150000, "qty": 1.9035532994923858, "openFee": 52.5, "status": "持倉中", "mark": 74629.4, "unrl": -7938.959390862956, "liq": 60098.38937776236, "markValue": 142061.04060913704}], "series": [{"d": "2026-09-01", "v": 34166.0, "btc": 77914.4, "fx": 31.817}, {"d": "2026-09-02", "v": 34166.0, "btc": 77290.0, "fx": 31.822}, {"d": "2026-09-03", "v": 34351.13, "btc": 81358.7, "fx": 31.758}, {"d": "2026-09-04", "v": 31423.86, "btc": 79427.7, "fx": 31.75}, {"d": "2026-09-05", "v": 31423.86, "btc": 79800.5, "fx": 31.761}, {"d": "2026-09-06", "v": 31423.86, "btc": 79718.0, "fx": 31.75}, {"d": "2026-09-07", "v": 31423.86, "btc": 78834.1, "fx": 31.663}, {"d": "2026-09-08", "v": 31423.86, "btc": 78905.4, "fx": 31.577}, {"d": "2026-09-09", "v": 31423.86, "btc": 78595.3, "fx": 31.57}, {"d": "2026-09-10", "v": 31423.86, "btc": 77250.5, "fx": 31.718}, {"d": "2026-09-11", "v": 31423.86, "btc": 77727.0, "fx": 31.726}, {"d": "2026-09-12", "v": 31719.73, "btc": 77385.2, "fx": 31.713}, {"d": "2026-09-13", "v": 31391.85, "btc": 77132.3, "fx": 31.694}, {"d": "2026-09-14", "v": 32783.76, "btc": 78575.7, "fx": 31.763}, {"d": "2026-09-15", "v": 26159.63, "btc": 76505.7, "fx": 32.01}, {"d": "2026-09-16", "v": 23867.42, "btc": 75789.4, "fx": 31.979}, {"d": "2026-09-17", "v": 27037.73, "btc": 76780.1, "fx": 31.892}, {"d": "2026-09-18", "v": 39673.51, "btc": 80728.7, "fx": 31.75}, {"d": "2026-09-19", "v": 42613.09, "btc": 81647.3, "fx": 31.753}, {"d": "2026-09-20", "v": 40277.68, "btc": 80917.5, "fx": 31.778}, {"d": "2026-09-21", "v": 56323.45, "btc": 85931.7, "fx": 31.777}, {"d": "2026-09-22", "v": 57882.84, "btc": 86419.0, "fx": 31.732}, {"d": "2026-09-23", "v": 50142.2, "btc": 84000.1, "fx": 31.848}, {"d": "2026-09-24", "v": 51484.63, "btc": 84419.6, "fx": 31.978}, {"d": "2026-09-25", "v": 49501.87, "btc": 83800.0, "fx": 31.94}, {"d": "2026-09-26", "v": 50641.73, "btc": 84156.2, "fx": 31.925}, {"d": "2026-09-27", "v": 51628.95, "btc": 84464.7, "fx": 31.928}, {"d": "2026-09-28", "v": 47747.94, "btc": 83371.1, "fx": 31.885}, {"d": "2026-09-29", "v": 47191.91, "btc": 83079.0, "fx": 31.9}, {"d": "2026-09-30", "v": 49200.92, "btc": 84134.4, "fx": 31.909}, {"d": "2026-10-01", "v": 49264.69, "btc": 84167.9, "fx": 31.943}, {"d": "2026-10-02", "v": 51477.0, "btc": 85330.1, "fx": 31.985}, {"d": "2026-10-03", "v": 50590.33, "btc": 84864.3, "fx": 31.984}, {"d": "2026-10-04", "v": 51343.56, "btc": 85260.0, "fx": 31.916}, {"d": "2026-10-05", "v": 51355.75, "btc": 85266.4, "fx": 31.805}, {"d": "2026-10-06", "v": 52224.53, "btc": 85722.8, "fx": 31.867}, {"d": "2026-10-07", "v": 47913.74, "btc": 83458.2, "fx": 31.927}, {"d": "2026-10-08", "v": 43294.01, "btc": 81031.3, "fx": 32.185}, {"d": "2026-10-09", "v": 46798.64, "btc": 82872.4, "fx": 32.155}, {"d": "2026-10-10", "v": 47151.18, "btc": 83057.6, "fx": 32.107}, {"d": "2026-10-11", "v": 49737.57, "btc": 83902.1, "fx": 32.056}, {"d": "2026-10-12", "v": 46140.13, "btc": 82721.3, "fx": 32.056}, {"d": "2026-10-13", "v": 47490.32, "btc": 83430.6, "fx": 32.159}, {"d": "2026-10-14", "v": 44094.0, "btc": 81646.4, "fx": 32.2}, {"d": "2026-10-15", "v": 45560.31, "btc": 82416.7, "fx": 32.355}, {"d": "2026-10-16", "v": 43538.54, "btc": 81354.6, "fx": 32.447}, {"d": "2026-10-17", "v": 43529.03, "btc": 81349.6, "fx": 32.46}, {"d": "2026-10-18", "v": 43196.67, "btc": 81175.0, "fx": 32.462}, {"d": "2026-10-19", "v": 44655.17, "btc": 81941.2, "fx": 32.473}, {"d": "2026-10-20", "v": 45929.03, "btc": 82610.4, "fx": 32.597}, {"d": "2026-10-21", "v": 49601.17, "btc": 84539.5, "fx": 32.368}, {"d": "2026-10-22", "v": 44155.87, "btc": 81678.9, "fx": 32.69}, {"d": "2026-10-23", "v": 44158.53, "btc": 81680.3, "fx": 32.74}, {"d": "2026-10-24", "v": 40586.13, "btc": 79803.6, "fx": 32.773}, {"d": "2026-10-25", "v": 42172.75, "btc": 80637.1, "fx": 32.791}, {"d": "2026-10-26", "v": 41778.52, "btc": 80430.0, "fx": 32.615}, {"d": "2026-10-27", "v": 42019.7, "btc": 80556.7, "fx": 32.452}, {"d": "2026-10-28", "v": 42015.32, "btc": 80554.4, "fx": 32.424}, {"d": "2026-10-29", "v": 44341.08, "btc": 81776.2, "fx": 32.73}, {"d": "2026-10-30", "v": 36379.47, "btc": 77593.7, "fx": 32.785}, {"d": "2026-10-31", "v": 36311.9, "btc": 77558.2, "fx": 32.794}, {"d": "2026-11-01", "v": 37119.57, "btc": 77982.5, "fx": 32.694}, {"d": "2026-11-02", "v": 36230.8, "btc": 77515.6, "fx": 32.67}, {"d": "2026-11-03", "v": 36579.15, "btc": 77698.6, "fx": 32.797}, {"d": "2026-11-04", "v": 41770.47, "btc": 80299.9, "fx": 32.853}, {"d": "2026-11-05", "v": 30914.85, "btc": 76038.5, "fx": 33.043}, {"d": "2026-11-06", "v": 30578.11, "btc": 75861.6, "fx": 32.826}, {"d": "2026-11-07", "v": 30393.47, "btc": 75764.6, "fx": 32.816}, {"d": "2026-11-08", "v": 30983.95, "btc": 76074.8, "fx": 32.886}, {"d": "2026-11-09", "v": 28232.56, "btc": 74629.4, "fx": 32.925}], "investors": [{"name": "胡春惠", "deposit": 31118, "units": 3111.8}, {"name": "黃新畬", "deposit": 1524, "units": 152.4}, {"name": "黃新甯", "deposit": 1524, "units": 152.4}], "btcStart": 78588.5, "btcStartNote": "2026/9/1 開盤"};
+const D = {"capital": 34166.0, "units": 3416.6, "realized": -12752.496124759287, "unrealized": -4545.34653761237, "equity": 16868.15733762834, "nav": 4.937117993803296, "latest": {"BTC": 50763.17, "ETH": 1434.51, "USDTTWD": 33.045, "at": "2026-12-09 23:43 (台灣時間，Binance 報價)"}, "fxStart": 31.817, "trades": [{"id": "B", "side": "做多", "entryDate": "2026-09-03", "entry": 81180, "exitDate": "2026-09-04", "exit": 79010, "margin": 5000, "lev": 20, "notional": 100000, "qty": 1.231830500123183, "openFee": 35.0, "status": "停損", "gross": -2673.0721852673073, "closeFee": 34.06442473515644, "fee": 69.06442473515645, "net": -2742.136610002464, "roe": -0.5484273220004928, "days": 1}, {"id": "A", "side": "做多", "entryDate": "2026-09-12", "entry": 77130, "exitDate": "2026-09-28", "exit": 83106, "margin": 5000, "lev": 20, "notional": 100000, "qty": 1.2965123816932451, "openFee": 35.0, "status": "平倉", "gross": 7747.957992998833, "closeFee": 37.71178529754959, "fee": 72.7117852975496, "net": 7675.246207701283, "roe": 1.5350492415402566, "days": 16}, {"id": "E", "side": "做多", "entryDate": "2026-09-14", "entry": 78800, "exitDate": "2026-11-13", "exit": 71072, "margin": 15000, "lev": 10, "notional": 150000, "qty": 1.9035532994923858, "openFee": 52.5, "status": "停損", "gross": -14710.659898477157, "closeFee": 47.351269035533, "fee": 99.851269035533, "net": -14810.51116751269, "roe": -0.9873674111675127, "days": 60}, {"id": "D", "side": "做多", "entryDate": "2026-10-11", "entry": 83060, "exitDate": "2026-10-12", "exit": 82810, "margin": 5000, "lev": 20, "notional": 100000, "qty": 1.2039489525644114, "openFee": 35.0, "status": "平倉", "gross": -300.98723814110286, "closeFee": 34.894654466650614, "fee": 69.89465446665062, "net": -370.88189260775346, "roe": -0.07417637852155069, "days": 1}, {"id": "C", "side": "做多", "entryDate": "2026-11-04", "entry": 80080, "exitDate": "2026-11-05", "exit": 78130, "margin": 5000, "lev": 20, "notional": 100000, "qty": 1.2487512487512487, "openFee": 35.0, "status": "平倉", "gross": -2435.064935064935, "closeFee": 34.147727272727266, "fee": 69.14772727272727, "net": -2504.2126623376626, "roe": -0.5008425324675325, "days": 1}, {"id": "F", "kind": "spot", "side": "現貨買進", "entryDate": "2026-11-13", "entry": 69500, "exitDate": null, "exit": null, "amount": 17130.80310019257, "pct": 80.0, "qty": 0.2462398891667968, "fee": 17.13080310019257, "lev": 1, "margin": 17130.80310019257, "notional": 17130.80310019257, "status": "持有中", "mark": 50763.17, "unrl": -4630.885745637306}, {"id": "G", "kind": "spot", "side": "現貨買進", "entryDate": "2026-12-04", "entry": 54654, "exitDate": null, "exit": null, "amount": 2141.3503875240713, "pct": 10.0, "qty": 0.039140941873175746, "fee": 2.141350387524071, "lev": 1, "margin": 2141.3503875240713, "notional": 2141.3503875240713, "status": "持有中", "mark": 50763.17, "unrl": -154.4321012559326}, {"id": "H", "kind": "spot", "side": "現貨買進", "entryDate": "2026-12-06", "entry": 45602, "exitDate": null, "exit": null, "amount": 2141.3503875240713, "pct": 10.0, "qty": 0.04691042140995016, "fee": 2.141350387524071, "lev": 1, "margin": 2141.3503875240713, "notional": 2141.3503875240713, "status": "持有中", "mark": 50763.17, "unrl": 239.97130928086835}], "series": [{"d": "2026-09-01", "v": 34166.0, "btc": 77914.4, "fx": 31.817}, {"d": "2026-09-02", "v": 34166.0, "btc": 77290.0, "fx": 31.822}, {"d": "2026-09-03", "v": 34351.13, "btc": 81358.7, "fx": 31.758}, {"d": "2026-09-04", "v": 31423.86, "btc": 79427.7, "fx": 31.75}, {"d": "2026-09-05", "v": 31423.86, "btc": 79800.5, "fx": 31.761}, {"d": "2026-09-06", "v": 31423.86, "btc": 79718.0, "fx": 31.75}, {"d": "2026-09-07", "v": 31423.86, "btc": 78834.1, "fx": 31.663}, {"d": "2026-09-08", "v": 31423.86, "btc": 78905.4, "fx": 31.577}, {"d": "2026-09-09", "v": 31423.86, "btc": 78595.3, "fx": 31.57}, {"d": "2026-09-10", "v": 31423.86, "btc": 77250.5, "fx": 31.718}, {"d": "2026-09-11", "v": 31423.86, "btc": 77727.0, "fx": 31.726}, {"d": "2026-09-12", "v": 31719.73, "btc": 77385.2, "fx": 31.713}, {"d": "2026-09-13", "v": 31391.85, "btc": 77132.3, "fx": 31.694}, {"d": "2026-09-14", "v": 32783.76, "btc": 78575.7, "fx": 31.763}, {"d": "2026-09-15", "v": 26159.63, "btc": 76505.7, "fx": 32.01}, {"d": "2026-09-16", "v": 23867.42, "btc": 75789.4, "fx": 31.979}, {"d": "2026-09-17", "v": 27037.73, "btc": 76780.1, "fx": 31.892}, {"d": "2026-09-18", "v": 39673.51, "btc": 80728.7, "fx": 31.75}, {"d": "2026-09-19", "v": 42613.09, "btc": 81647.3, "fx": 31.753}, {"d": "2026-09-20", "v": 40277.68, "btc": 80917.5, "fx": 31.778}, {"d": "2026-09-21", "v": 56323.45, "btc": 85931.7, "fx": 31.777}, {"d": "2026-09-22", "v": 57882.84, "btc": 86419.0, "fx": 31.732}, {"d": "2026-09-23", "v": 50142.2, "btc": 84000.1, "fx": 31.848}, {"d": "2026-09-24", "v": 51484.63, "btc": 84419.6, "fx": 31.978}, {"d": "2026-09-25", "v": 49501.87, "btc": 83800.0, "fx": 31.94}, {"d": "2026-09-26", "v": 50641.73, "btc": 84156.2, "fx": 31.925}, {"d": "2026-09-27", "v": 51628.95, "btc": 84464.7, "fx": 31.928}, {"d": "2026-09-28", "v": 47747.94, "btc": 83371.1, "fx": 31.885}, {"d": "2026-09-29", "v": 47191.91, "btc": 83079.0, "fx": 31.9}, {"d": "2026-09-30", "v": 49200.92, "btc": 84134.4, "fx": 31.909}, {"d": "2026-10-01", "v": 49264.69, "btc": 84167.9, "fx": 31.943}, {"d": "2026-10-02", "v": 51477.0, "btc": 85330.1, "fx": 31.985}, {"d": "2026-10-03", "v": 50590.33, "btc": 84864.3, "fx": 31.984}, {"d": "2026-10-04", "v": 51343.56, "btc": 85260.0, "fx": 31.916}, {"d": "2026-10-05", "v": 51355.75, "btc": 85266.4, "fx": 31.805}, {"d": "2026-10-06", "v": 52224.53, "btc": 85722.8, "fx": 31.867}, {"d": "2026-10-07", "v": 47913.74, "btc": 83458.2, "fx": 31.927}, {"d": "2026-10-08", "v": 43294.01, "btc": 81031.3, "fx": 32.185}, {"d": "2026-10-09", "v": 46798.64, "btc": 82872.4, "fx": 32.155}, {"d": "2026-10-10", "v": 47151.18, "btc": 83057.6, "fx": 32.107}, {"d": "2026-10-11", "v": 49737.57, "btc": 83902.1, "fx": 32.056}, {"d": "2026-10-12", "v": 46140.13, "btc": 82721.3, "fx": 32.056}, {"d": "2026-10-13", "v": 47490.32, "btc": 83430.6, "fx": 32.159}, {"d": "2026-10-14", "v": 44094.0, "btc": 81646.4, "fx": 32.2}, {"d": "2026-10-15", "v": 45560.31, "btc": 82416.7, "fx": 32.355}, {"d": "2026-10-16", "v": 43538.54, "btc": 81354.6, "fx": 32.447}, {"d": "2026-10-17", "v": 43529.03, "btc": 81349.6, "fx": 32.46}, {"d": "2026-10-18", "v": 43196.67, "btc": 81175.0, "fx": 32.462}, {"d": "2026-10-19", "v": 44655.17, "btc": 81941.2, "fx": 32.473}, {"d": "2026-10-20", "v": 45929.03, "btc": 82610.4, "fx": 32.597}, {"d": "2026-10-21", "v": 49601.17, "btc": 84539.5, "fx": 32.368}, {"d": "2026-10-22", "v": 44155.87, "btc": 81678.9, "fx": 32.69}, {"d": "2026-10-23", "v": 44158.53, "btc": 81680.3, "fx": 32.74}, {"d": "2026-10-24", "v": 40586.13, "btc": 79803.6, "fx": 32.773}, {"d": "2026-10-25", "v": 42172.75, "btc": 80637.1, "fx": 32.791}, {"d": "2026-10-26", "v": 41778.52, "btc": 80430.0, "fx": 32.615}, {"d": "2026-10-27", "v": 42019.7, "btc": 80556.7, "fx": 32.452}, {"d": "2026-10-28", "v": 42015.32, "btc": 80554.4, "fx": 32.424}, {"d": "2026-10-29", "v": 44341.08, "btc": 81776.2, "fx": 32.73}, {"d": "2026-10-30", "v": 36379.47, "btc": 77593.7, "fx": 32.785}, {"d": "2026-10-31", "v": 36311.9, "btc": 77558.2, "fx": 32.794}, {"d": "2026-11-01", "v": 37119.57, "btc": 77982.5, "fx": 32.694}, {"d": "2026-11-02", "v": 36230.8, "btc": 77515.6, "fx": 32.67}, {"d": "2026-11-03", "v": 36579.15, "btc": 77698.6, "fx": 32.797}, {"d": "2026-11-04", "v": 41770.47, "btc": 80299.9, "fx": 32.853}, {"d": "2026-11-05", "v": 30914.85, "btc": 76038.5, "fx": 33.043}, {"d": "2026-11-06", "v": 30578.11, "btc": 75861.6, "fx": 32.826}, {"d": "2026-11-07", "v": 30393.47, "btc": 75764.6, "fx": 32.816}, {"d": "2026-11-08", "v": 30983.95, "btc": 76074.8, "fx": 32.886}, {"d": "2026-11-09", "v": 29936.24, "btc": 75524.4, "fx": 32.928}, {"d": "2026-11-10", "v": 25521.9, "btc": 73205.4, "fx": 33.005}, {"d": "2026-11-11", "v": 27044.93, "btc": 74005.5, "fx": 32.96}, {"d": "2026-11-12", "v": 22688.27, "btc": 71716.8, "fx": 33.01}, {"d": "2026-11-13", "v": 21247.96, "btc": 68897.3, "fx": 32.997}, {"d": "2026-11-14", "v": 20470.44, "btc": 65739.7, "fx": 33.12}, {"d": "2026-11-15", "v": 20226.17, "btc": 64747.7, "fx": 33.06}, {"d": "2026-11-16", "v": 20156.85, "btc": 64466.2, "fx": 32.97}, {"d": "2026-11-17", "v": 20069.83, "btc": 64112.8, "fx": 32.941}, {"d": "2026-11-18", "v": 19826.25, "btc": 63123.6, "fx": 33.051}, {"d": "2026-11-19", "v": 19820.46, "btc": 63100.1, "fx": 33.079}, {"d": "2026-11-20", "v": 18927.65, "btc": 59474.3, "fx": 33.151}, {"d": "2026-11-21", "v": 19042.02, "btc": 59938.8, "fx": 33.083}, {"d": "2026-11-22", "v": 19276.37, "btc": 60890.5, "fx": 33.044}, {"d": "2026-11-23", "v": 19769.42, "btc": 62892.8, "fx": 32.926}, {"d": "2026-11-24", "v": 18987.8, "btc": 59718.6, "fx": 33.091}, {"d": "2026-11-25", "v": 18648.31, "btc": 58339.9, "fx": 33.221}, {"d": "2026-11-26", "v": 19211.63, "btc": 60627.6, "fx": 33.006}, {"d": "2026-11-27", "v": 19087.46, "btc": 60123.3, "fx": 33.051}, {"d": "2026-11-28", "v": 18932.94, "btc": 59495.8, "fx": 33.035}, {"d": "2026-11-29", "v": 19052.83, "btc": 59982.7, "fx": 33.047}, {"d": "2026-11-30", "v": 18786.53, "btc": 58901.2, "fx": 32.98}, {"d": "2026-12-01", "v": 19310.82, "btc": 61030.4, "fx": 33.001}, {"d": "2026-12-02", "v": 18983.59, "btc": 59701.5, "fx": 33.056}, {"d": "2026-12-03", "v": 17746.97, "btc": 54679.5, "fx": 33.076}, {"d": "2026-12-04", "v": 16738.35, "btc": 51149.2, "fx": 33.394}, {"d": "2026-12-05", "v": 14203.91, "btc": 42268.3, "fx": 33.64}, {"d": "2026-12-06", "v": 15423.6, "btc": 46415.9, "fx": 33.272}, {"d": "2026-12-07", "v": 15822.48, "btc": 47616.3, "fx": 33.053}, {"d": "2026-12-08", "v": 15411.44, "btc": 46379.3, "fx": 33.032}, {"d": "2026-12-09", "v": 16868.16, "btc": 50763.17, "fx": 33.044}], "investors": [{"name": "胡春惠", "deposit": 31118, "units": 3111.8}, {"name": "黃新畬", "deposit": 1524, "units": 152.4}, {"name": "黃新甯", "deposit": 1524, "units": 152.4}], "btcStart": 78588.5, "btcStartNote": "2026/9/1 開盤"};
 const TRADE_NOTE = {B:"",A:"",D:"",C:"",H:""};
 let cur = "USDT";
 const $ = id => document.getElementById(id);
@@ -275,7 +268,9 @@ function kpis(){
   $("k-ret-s").innerHTML = "金額 " + span((plAmt>0?"+":plAmt<0?"−":"") + (cur==="TWD" ? "NT$"+fmt(Math.abs(plAmt)) : fmt(Math.abs(plAmt),2)+" U"), cls(plAmt)) + "・2026/9/1 起算";
   $("k-real").innerHTML = span(unit(money(D.realized,lfx,true)),cls(D.realized));
   $("k-unrl").innerHTML = span(unit(money(D.unrealized,lfx,true)),cls(D.unrealized));
-  $("k-unrl-s").textContent = "持倉 1 筆（9/14 進場）";
+  const openT = D.trades.filter(t => !t.exitDate);
+  $("k-unrl-s").textContent = openT.length ? (openT.every(t => t.kind === "spot") ? `BTC 現貨，分 ${openT.length} 批買進` : `持倉 ${openT.length} 筆`) : "目前無持倉";
+  $("k-real-s").textContent = `${D.trades.filter(t => t.exitDate).length} 筆已平倉，已扣手續費`;
   const bchg = D.latest.BTC/D.btcStart - 1;
   $("b-now").innerHTML = fmt(D.latest.BTC,1) + '<span class="u">USDT</span>';
   $("b-now-s").textContent = `期初 ${fmt(D.btcStart,1)}（${D.btcStartNote}）`;
@@ -304,8 +299,47 @@ function months(){
   $("months").innerHTML = html;
 }
 
+function openAvg(){
+  const o = D.trades.filter(t => !t.exitDate);
+  if (!o.length) return null;
+  const q = o.reduce((s,t) => s + t.qty, 0);
+  return o.reduce((s,t) => s + (t.kind === "spot" ? t.amount : t.notional), 0) / q;
+}
+function spotPosition(lots){
+  const q = lots.reduce((s,t)=>s+t.qty,0), cost = lots.reduce((s,t)=>s+t.amount,0);
+  const mark = lots[0].mark, val = q*mark, un = val - cost, avg = cost/q;
+  $("pos").innerHTML = `
+  <div class="main">
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="tag">現貨持有中</span><span>BTC 現貨・無槓桿・分 ${lots.length} 批買進</span></div>
+    <div><div class="risk">未實現損益</div><div class="big ${cls(un)}">${money(un,lfx,true)}</div>
+      <div class="risk">報酬 <span class="${cls(un)}">${pct(un/cost)}</span></div></div>
+    <dl class="dl">
+      <div><dt>持有數量</dt><dd>${q.toFixed(6)} BTC</dd></div>
+      <div><dt>平均成本</dt><dd>${fmt(avg,1)}</dd></div>
+      <div><dt>現價</dt><dd>${fmt(mark,1)}</dd></div>
+      <div><dt>投入金額</dt><dd>${money(cost)}</dd></div>
+      <div><dt>目前市值</dt><dd>${money(val)}</dd></div>
+      <div><dt>回本價</dt><dd>${fmt(avg,1)}（需漲 ${pct(avg/mark-1,false)}）</dd></div>
+    </dl>
+  </div>
+  <div class="side">
+    <div class="risk">分批買進紀錄</div>
+    <div class="tbl"><table class="lots" style="min-width:0">
+      <thead><tr><th>批次</th><th>價格</th><th>金額（${cur==="TWD"?"元":"U"}）</th><th>損益</th></tr></thead>
+      <tbody>${lots.map(t => `<tr><td>${t.id}・${md(t.entryDate)}<br><small style="color:var(--muted)">資金 ${fmt(t.pct,0)}%</small></td><td>${fmt(t.entry)}</td><td>${fmt(cur==="TWD"?t.amount*lfx:t.amount, 0)}</td><td class="${cls(t.unrl)}">${pct(t.unrl/t.amount)}</td></tr>`).join("")}</tbody>
+    </table></div>
+    <div class="risk">現貨沒有強平風險，BTC 下跌時淨值會等比例下跌。買進金額為 11/13 停損後資金 ${money(cost)} 的 80%、10%、10%，已扣現貨手續費 0.1%。</div>
+  </div>`;
+}
 function position(){
+  const spotLots = D.trades.filter(t => t.kind === "spot" && !t.exitDate);
+  if (spotLots.length) return spotPosition(spotLots);
   const h = D.trades.find(t => !t.exitDate);
+  if (!h) {
+    const last = [...D.trades].sort((a,b) => a.exitDate.localeCompare(b.exitDate)).pop();
+    $("pos").innerHTML = `<div class="main" style="grid-column:1/-1"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="tag closed">目前無持倉</span><span>最後一筆於 ${md(last.exitDate)} ${last.status}出場</span></div><div class="risk">全部資金目前為 USDT，基金淨值不受 BTC 價格波動影響，直到下一筆進場。</div></div>`;
+    return;
+  }
   const dist = (h.mark - h.liq)/h.mark;
   const roe = h.unrl/h.margin;
   $("pos").innerHTML = `
@@ -431,7 +465,7 @@ function drawLine({el, tip, pts, base, color, markers, yText, tipText, label}){
 
 function tradeEvents(){
   const ev = {};
-  D.trades.forEach(t => { (ev[t.entryDate] ||= []).push(`${t.id === "H" ? "持倉" : t.id} 買進 B ${fmt(t.entry)}`);
+  D.trades.forEach(t => { (ev[t.entryDate] ||= []).push(`${t.id}${t.kind==="spot"?" 現貨":""} 買進 B ${fmt(t.entry)}`);
     if (t.exitDate) (ev[t.exitDate] ||= []).push(`${t.id} 賣出 S ${fmt(t.exit)}`); });
   return ev;
 }
@@ -449,7 +483,7 @@ function btcLine(){
   const markers = [];
   D.trades.forEach(t => { markers.push({d:t.entryDate, price:t.entry, type:"B"});
     if (t.exitDate) markers.push({d:t.exitDate, price:t.exit, type:"S"}); });
-  drawLine({ el:$("chart-btc"), tip:$("tip-btc"), color:"var(--ink)", base:D.trades.find(t=>!t.exitDate).entry,
+  drawLine({ el:$("chart-btc"), tip:$("tip-btc"), color:"var(--ink)", base:openAvg(),
     label:"BTC 每日收盤價與買賣點",
     pts: D.series.map(p => ({d:p.d, y:p.btc})), markers,
     yText: v => (v/1000).toFixed(v%1000?1:0)+"k",
@@ -495,7 +529,7 @@ function kMarkers(bars){
     [["B", t.entryDate, t.entry], ["S", t.exitDate, t.exit]].forEach(([type, d, p]) => {
       if (!d) return;
       const b = barFor(bars, d, p); if (!b) return;
-      ms.push({ time:b[0]+TW, type, label:`${t.id === "H" ? "持倉" : t.id} ${type === "B" ? "買進" : "賣出"} ${fmt(p)}`,
+      ms.push({ time:b[0]+TW, type, label:`${t.id}${t.kind==="spot"?" 現貨":""} ${type === "B" ? "買進" : "賣出"} ${fmt(p)}`,
         position: type === "B" ? "belowBar" : "aboveBar",
         shape: type === "B" ? "arrowUp" : "arrowDown",
         color: type === "B" ? css("--down") : css("--up"), text: type });
@@ -549,8 +583,9 @@ function kInit(data){
       return isFinite(lo) ? {priceRange:{minValue:lo, maxValue:hi}} : null;
     }});
   kchart.priceScale("right").applyOptions({scaleMargins:{top:0.12, bottom:0.12}});
-  const h = D.trades.find(t => !t.exitDate);
-  if (h) kseries.createPriceLine({price:h.entry, color:css("--muted"), lineWidth:1, lineStyle:2, axisLabelVisible:true, title:"持倉均價"});
+  const avg = openAvg();
+  if (!avg) $("lg-avg").hidden = true;
+  if (avg) kseries.createPriceLine({price:avg, color:css("--muted"), lineWidth:1, lineStyle:2, axisLabelVisible:true, title:"持倉均價"});
   kchart.subscribeCrosshairMove(p => {
     const d = p && p.time ? p.seriesData.get(kseries) : null;
     kInfo(d ? [d.time - TW, d.open, d.high, d.low, d.close] : null, kchart._marks || []);
